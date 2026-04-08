@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Portfolio</title>
+  <style>
+    body {margin:0; font-family:Arial;}
+    nav {
+      background:#333; padding:10px;
+      position:fixed; width:100%;
+    }
+    nav a {
+      color:white; margin:10px; text-decoration:none;
+    }
+    nav a:hover {color:yellow;}
+    section {
+      padding:60px 20px; height:100vh;
+    }
+    #home {background:#f4f4f4;}
+    #about {background:#ddd;}
+    #projects {background:#bbb;}
+    #contact {background:#999;}
+    .card {
+      background:white; padding:10px; margin:10px;
+      transition:0.3s;
+    }
+    .card:hover {
+      transform:scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+  <h1>Hi, I'm Bhoomi 👋</h1>
+  <p>IT Student | Web Developer</p>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>I know C, C++, HTML, CSS, JavaScript</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="card">Calculator</div>
+  <div class="card">Image Gallery</div>
+<div class="card">Portfolio</div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email:bhoomishrivastava269@gmail.com <br>7906906852 </p>
+</section>
+
+<script>
+  document.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href'))
+        .scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>

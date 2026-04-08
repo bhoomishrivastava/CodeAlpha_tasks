@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Gallery</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #1e3c72, #2a5298);
+  margin: 0;
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  margin: 20px;
+}
+
+/* Filter Buttons */
+.buttons button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+.buttons button:hover {
+  background: #ff9800;
+  color: white;
+}
+
+/* Gallery Grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px,1fr));
+  gap: 15px;
+  padding: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.gallery img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.lightbox img {
+  max-width: 80%;
+  border-radius: 10px;
+}
+
+.controls {
+  margin-top: 15px;
+}
+
+.controls button {
+  padding: 10px 10px;
+  margin: 5px;
+  border: none;
+  background: #ff9800;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.controls button:hover {
+  background: #e68900;
+}
+
+/* Responsive */
+@media(max-width:400px){
+  .lightbox img {
+    max-width: 70%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>✨ Image Gallery</h1>
+
+<div class="buttons">
+  <button onclick="filter('all')">All</button>
+  <button onclick="filter('nature')">Nature</button>
+  <button onclick="filter('city')">City</button>
+</div>
+
+<div class="gallery" id="gallery">
+  <img src="C:\Users\DELL\Downloads\pic3.jpg" class="nature"  width="200" height="400">
+  <img src="C:\Users\DELL\Downloads\pic6.jpg" class="nature"  width="200" height="400">
+ <img src="C:\Users\DELL\Downloads\pic4.jpg"  class="nature"   width="200" height="400"> 
+<img src="C:\Users\DELL\Downloads\c2.jpg"     class="city"    width="200" height="400"> 
+  <img src="C:\Users\DELL\Downloads\pic7.jpg" class="city"    width="200" height="400"> 
+  <img src="https://picsum.photos/id/1016/400" class="city"    width="200" height="400">
+ 
+ </div>       
+  
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <img id="lightImg">
+  <div class="controls">
+    <button onclick="prev()">⬅ Prev</button>
+    <button onclick="next()">Next ➡</button>
+    <button onclick="closeBox()">Close ❌</button>
+  </div>
+</div>
+
+<script>
+let images = document.querySelectorAll(".gallery img");
+let lightbox = document.getElementById("lightbox");
+let lightImg = document.getElementById("lightImg");
+let index = 0;
+
+// Open Lightbox
+images.forEach((img, i) => {
+  img.addEventListener("click", () => {
+    lightbox.style.display = "flex";
+    lightImg.src = img.src;
+    index = i;
+  });
+});
+
+// Close
+function closeBox() {
+  lightbox.style.display = "none";
+}
+
+// Next
+function next() {
+  index = (index + 1) % images.length;
+  lightImg.src = images[index].src;
+}
+
+// Prev
+function prev() {
+  index = (index - 1 + images.length) % images.length;
+  lightImg.src = images[index].src;
+}
+
+// Filter
+function filter(category) {
+  images.forEach(img => {
+    if (category === "all" || img.classList.contains(category)) {
+      img.style.display = "block";
+    } else {
+      img.style.display = "none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
